@@ -4,6 +4,7 @@ from typing import Dict, Any, Optional
 import traci
 from traci_core.config import ROOT_DIR, MAX_SPEED
 
+
 class SensorUtils:
   
     @staticmethod
@@ -43,7 +44,7 @@ class SensorUtils:
                 if relative_speed > 0.1:
                     ttc = min(99.0, max(0.1, gap / relative_speed))
                 else:
-                    ttc = 99.0  #Safe
+                    ttc = 99.0  # Safe
 
                 return {
                     "has_leader": True,
@@ -65,12 +66,10 @@ class SensorUtils:
             "relative_speed": 0.0,
             "ttc": 99.0
         }
+
     @staticmethod
     def scan_360_surroundings(ego_id: str, active_vehicles: list, safety_margin: float = 18.0) -> dict:
-        """
-        Scans left and right adjacent lanes for blind-spot clearance and gap estimation.
-        Dynamically supports 2-lane and future 3+ lane networks.
-        """
+
         ego_edge = traci.vehicle.getRoadID(ego_id)
         if not ego_edge or ego_edge.startswith(":"):
             return {"valid": False}
@@ -128,6 +127,7 @@ class SensorUtils:
             "time_to_collision": round(radar["ttc"], 2),
             "speed_limit": round(telemetry["speed_limit"], 2)
         }
+
     @staticmethod
     def get_overtaking_features_for_ml(
         veh_id: str,
